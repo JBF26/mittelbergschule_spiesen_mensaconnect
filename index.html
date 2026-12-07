@@ -2060,12 +2060,19 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
         const info = pdfWeekDetails(extractedText);
         let preview;
         try {
-          preview = parseCatererText(extractedText);
-          if (info.week !== 49 || info.year !== 2026) throw new Error('Vorlage nicht passend');
-          msg.innerText = 'Geprüfte KW-49-Vorlage erkannt. Bitte Gerichte und Allergene kontrollieren und erst danach veröffentlichen.';
-        } catch (_) {
-          preview = blankMenuForWeek(info);
-          msg.innerText = `KW ${info.week} erkannt. Für diese PDF gibt es noch keine geprüfte Gerichterkennung. Bitte alle Gerichte, Allergene, Salate und Desserts anhand der PDF manuell eintragen und kontrollieren.`;
+          // Kein KW-49-Hardcoding mehr: Zuordnung aus den PDF.js-x/y-Tabellenkoordinaten.
+          preview = await parseCatererPdfLayout(pdf, info);
+          msg.innerText = 'Caterer-Tabelle erkannt. Bitte Gerichte, Salate, Desserts, Zusatzstoffe und Allergene mit der Original-PDF abgleichen und erst danach veröffentlichen.';
+        } catch (layoutError) {
+          // Frühere geprüfte KW-49-Datei bleibt als historischer Fallback erreichbar.
+          try {
+            preview = parseCatererText(extractedText);
+            if (info.week !== 49 || info.year !== 2026) throw new Error('Andere Vorlage');
+            msg.innerText = 'Geprüfte historische KW-49-Vorlage erkannt. Bitte alles kontrollieren.';
+          } catch (_) {
+            preview = blankMenuForWeek(info);
+            msg.innerText = `KW ${info.week} erkannt. Automatische Tabellenerkennung nicht sicher: ${layoutError.message} Bitte alle Felder anhand der PDF manuell ausfüllen und prüfen.`;
+          }
         }
         pendingImportedMenu = preview;
         pendingPdfFile = file;
@@ -2085,6 +2092,119 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
     // Textextraktion ist nicht zuverlässig. Nur die geprüfte KW-49-Vorlage
     // wird deshalb automatisch angeboten; unbekannte PDFs bleiben unveröffentlicht.
     const VERIFIED_KW49 = {"kw": "KW 49 (30.11. – 04.12.2026)", "days": {"mo": {"name": "Montag (30.11.2026)", "salat": "", "dessert": "Dessert: Kiwi", "hg1": {"title": "Kürbiscremesuppe mit Mehrkornbrötchen", "desc": "", "allergene": "a3, k, a4, g, a2, a, g1, a1"}, "hg2": {"title": "Pasta mit Putencarbonarasauce", "desc": "", "allergene": "i, j, g, a, g1, a1"}}, "di": {"name": "Dienstag (01.12.2026)", "salat": "Salat: Endivien, Radicchio, Frisée mit Balsamico-Dressing", "dessert": "Dessert: Apfel-Quarkschnee mit Zimt", "hg1": {"title": "Wildlachsfilet MSC-zertifiziert mit Tomatensoße und Reis", "desc": "", "allergene": "d, a, a1"}, "hg2": {"title": "2 Kartoffelklöße mit Rahmsoße", "desc": "", "allergene": "g, g1"}}, "mi": {"name": "Mittwoch (02.12.2026)", "salat": "Salat: Möhrensalat mit Orangen-Dressing", "dessert": "Dessert: Birne", "hg1": {"title": "Spätzle-Gemüsepfanne (Paprika, Mais, Bohnen) mit Lauch-Käsesauce", "desc": "", "allergene": "g1, g, i, c, y, a, a1"}, "hg2": {"title": "Geflügelfrikadelle (Truthahn, Hähnchen) mit Bratensauce und Reis", "desc": "", "allergene": "i, c, a, a1"}}, "do": {"name": "Donnerstag (03.12.2026)", "salat": "", "dessert": "Dessert: Naturjoghurt mit Kirschen", "hg1": {"title": "Putengulasch mit Vollkornnudeln und Kohlrabi", "desc": "", "allergene": "16, 2, 3, i, g, a, g1, a1"}, "hg2": {"title": "Blumenkohl-Kartoffelauflauf", "desc": "", "allergene": "i, g, g1"}}, "fr": {"name": "Freitag (04.12.2026)", "salat": "Salat: Maissalat", "dessert": "Dessert: Apfel", "hg1": {"title": "Tortellini (Spinat/Käse) mit Tomaten-Gemüsesauce (Karotte, Sellerie, Lauch)", "desc": "", "allergene": "i, g, a, g1, a1"}, "hg2": {"title": "Penne mit Tomatensauce und Reibekäse", "desc": "", "allergene": "g, a, g1, a1"}}}};
+
+    /* MensaConnect: Caterer-PDF-Spaltenparser für die bestehende, nicht veränderte Admin-Vorschau.
+     * Arbeitet mit PDF.js TextContent-Koordinaten, speichert und veröffentlicht NICHTS.
+     * Für fehlende/missverständliche Tabellenstrukturen wird abgebrochen, nicht geraten.
+     */
+    async function parseCatererPdfLayout(pdf, info) {
+      if (!pdf || pdf.numPages !== 1) {
+        throw new Error('Das Caterer-Tabellenformat wird nur für einseitige PDFs automatisch erkannt. Bitte manuell prüfen.');
+      }
+      const page = await pdf.getPage(1);
+      const viewport = page.getViewport({ scale: 1 });
+      const content = await page.getTextContent();
+      const words = content.items.filter(i => typeof i.str === 'string' && i.str.trim() && i.transform).map(i => {
+        const [x, y] = viewport.convertToViewportPoint(i.transform[4], i.transform[5]);
+        const t = i.transform;
+        return { text: i.str.trim(), x, y, width: Number(i.width) || 0,
+          font: Math.max(Number(i.height) || 0, Math.hypot(Number(t[0]) || 0, Number(t[1]) || 0)) };
+      });
+      const weekdays = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
+      const headers = weekdays.map(day => words.find(w => w.text.toLowerCase() === day.toLowerCase()));
+      if (headers.some(x => !x)) throw new Error('Die fünf Wochentag-Spalten wurden nicht sicher erkannt.');
+      const centers = headers.map(h => h.x + h.width / 2);
+      if (centers.some((c, i) => i > 0 && c - centers[i - 1] < viewport.width * .09)) {
+        throw new Error('Die Tages-Spalten überlappen oder sind nicht eindeutig.');
+      }
+      const edges = [centers[0] - (centers[1] - centers[0]) / 2];
+      for (let i = 0; i < 4; i++) edges.push((centers[i] + centers[i + 1]) / 2);
+      edges.push(centers[4] + (centers[4] - centers[3]) / 2);
+      const headerBottom = Math.max(...headers.map(h => h.y));
+      const labelWords = words.filter(w => w.x + w.width / 2 < edges[0] && w.y > headerBottom + 3);
+      function leftRows(items) {
+        const lines = [];
+        items.slice().sort((a, b) => a.y - b.y || a.x - b.x).forEach(w => {
+          let line = lines.find(line => Math.abs(line.y - w.y) < 4.5);
+          if (!line) { line = {y:w.y,parts:[]}; lines.push(line); }
+          line.parts.push(w);
+        });
+        return lines.map(line => ({y:line.y, text:line.parts.sort((a,b)=>a.x-b.x).map(w=>w.text).join(' ')}));
+      }
+      const labels = leftRows(labelWords);
+      const findLabel = regex => labels.find(l => regex.test(l.text));
+      const rowLabels = [findLabel(/\bSalat\b/i), findLabel(/Hauptgericht\s*1\b/i),
+        findLabel(/Hauptgericht\s*2\b/i), findLabel(/\bDessert\b/i)];
+      if (rowLabels.some(x => !x) || rowLabels.some((x,i) => i>0 && x.y <= rowLabels[i-1].y+15)) {
+        throw new Error('Die vier Speisezeilen des Caterers lassen sich nicht eindeutig unterscheiden.');
+      }
+      const rowYs = rowLabels.map(x=>x.y);
+      const rowEdges = [headerBottom + 4,
+        (rowYs[0]+rowYs[1])/2, (rowYs[1]+rowYs[2])/2,
+        (rowYs[2]+rowYs[3])/2, rowYs[3]+(rowYs[3]-rowYs[2])*.48];
+      const keys=['mo','di','mi','do','fr'];
+      const dayLabels=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];
+      const normalize = s => s.replace(/\s+/g,' ').replace(/-\s+/g,'-')
+        .replace(/\s+([,;:!?.)])/g,'$1').replace(/\(\s+/g,'(').trim();
+      function cell(dayIndex, rowIndex) {
+        const relevant=words.filter(w=>{
+          const cx=w.x+w.width/2;
+          return cx >= edges[dayIndex]+1 && cx < edges[dayIndex+1]-1 &&
+                 w.y >= rowEdges[rowIndex] && w.y < rowEdges[rowIndex+1];
+        }).sort((a,b)=>a.y-b.y||a.x-b.x);
+        if (!relevant.length) return {title:'',codes:[],flags:[]};
+        const lines=[];
+        for (const w of relevant) {
+          let l=lines.find(l=>Math.abs(l.y-w.y)<4.5);
+          if(!l) {l={y:w.y,items:[]};lines.push(l);}
+          l.items.push(w);
+        }
+        const maxFont=Math.max(...relevant.map(w=>w.font));
+        const titles=[], codes=[], flags=[];
+        for (const l of lines.sort((a,b)=>a.y-b.y)) {
+          const lineText=normalize(l.items.sort((a,b)=>a.x-b.x).map(w=>w.text).join(' '));
+          const avgFont=l.items.reduce((s,w)=>s+w.font,0)/l.items.length;
+          const markerRemainder=lineText.replace(/[∇∞∫♠]/g, '')
+            .replace(/\b(?:Zuckerarten|a[1-4]?|c|d|f|g1?|i|j|k|y|z|11|16)\b/gi, '')
+            .replace(/[\s,;]+/g, '');
+          const markerOnly = markerRemainder.length === 0;
+          if(avgFont >= maxFont*.85 && !markerOnly) {
+            titles.push(lineText);
+          } else {
+            const found=lineText.match(/\b(?:Zuckerarten|a[1-4]?|c|d|f|g1?|i|j|k|y|z|11|16)\b/gi)||[];
+            codes.push(...found);
+            if (lineText.includes('∇')) flags.push('vegetarisch');
+            if (lineText.includes('∞')) flags.push('vegan');
+            if (lineText.includes('∫')) flags.push('Laktose');
+            if (lineText.includes('♠')) flags.push('Geflügel');
+          }
+        }
+        return {title:normalize(titles.join(' ')),codes:[...new Set(codes)], flags:[...new Set(flags)]};
+      }
+      const days={};
+      for(let di=0;di<5;di++){
+        const date=new Date(info.monday);
+        date.setUTCDate(date.getUTCDate()+di);
+        const tag=info.fmt(date);
+        const [salat,hg1,hg2,dessert]=[0,1,2,3].map(ri=>cell(di,ri));
+        if(!hg1.title || !hg2.title || !dessert.title) {
+          throw new Error(`${dayLabels[di]}: Gerichte oder Dessert fehlen im PDF-Textlayer; bitte manuell prüfen.`);
+        }
+        const allergens = c => c.codes.filter(v => !['11','16','Zuckerarten'].includes(v));
+        const additives = c => c.codes.filter(v => ['11','16','Zuckerarten'].includes(v));
+        const desc = c => [...c.flags, ...(additives(c).length ? ['Zusatzstoffkennzeichnung: '+additives(c).join(', ')] : [])].join('; ');
+        const lab = (prefix, c) => {
+          if(!c.title) return '';
+          const details=[...c.flags, ...(allergens(c).length ? ['Allergene: '+allergens(c).join(', ')] : [])];
+          return `${prefix}${c.title}${details.length ? ' ('+details.join('; ')+')' : ''}`;
+        };
+        days[keys[di]]={name:`${dayLabels[di]} (${tag})`,
+          salat:lab('Salat: ',salat), dessert:lab('Dessert: ',dessert),
+          hg1:{title:hg1.title,desc:desc(hg1),allergene:allergens(hg1).join(', ')},
+          hg2:{title:hg2.title,desc:desc(hg2),allergene:allergens(hg2).join(', ')}};
+      }
+      return {kw:`KW ${info.week} (${info.start} – ${info.finish})`,days};
+    }
 
     function parseCatererText(raw) {
       if (!/KW\s*49\b/i.test(raw) ||
@@ -2119,9 +2239,13 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
         });
         if (!confirm(`Den geprüften Speiseplan ${editedMenu.kw} und die Original-PDF jetzt für alle Besucher veröffentlichen?`)) return;
         const path = `speiseplaene/kw_${pendingPdfWeek}.pdf`;
-        const pdfRef = fb.storageRef(fb.storage, path);
-        // Erst PDF übertragen, dann die Menüversion zentral veröffentlichen.
-        await fb.uploadBytes(pdfRef, pendingPdfFile, {contentType: 'application/pdf'});
+        // Die Live-Bridge liefert Auth/Firestore/Functions, aber keine Storage-Helfer.
+        // Storage nur beim explizit bestätigten Admin-PDF-Upload laden, ohne
+        // firebase-bridge.js oder die PayPal-Funktionen anzufassen.
+        const { getStorage, ref, uploadBytes } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js');
+        const pdfRef = ref(getStorage(fb.auth.app), path);
+        // Erst Original-PDF hochladen, danach das geprüfte Menü veröffentlichen.
+        await uploadBytes(pdfRef, pendingPdfFile, {contentType: 'application/pdf'});
         await fb.setDoc(fb.doc(fb.db, 'config', 'menuPlan'), editedMenu);
         currentMenu = editedMenu;
         pendingImportedMenu = null;
