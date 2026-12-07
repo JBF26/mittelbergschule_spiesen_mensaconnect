@@ -8,6 +8,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
 import {
   getFirestore,
   doc,
@@ -25,7 +26,16 @@ const firebaseConfig = {
   appId: "1:66867389897:web:5d6730d8e24ce3a2293418"
 };
 
+// App Check: oeffentlicher Websiteschluessel; Durchsetzung bleibt serverseitig getrennt.
+function initMensaAppCheck(firebaseApp) {
+  return initializeAppCheck(firebaseApp, {
+    provider: new ReCaptchaEnterpriseProvider("6Ldob0EuAAAAAOB06PfIgh90y93hXcWNbUk5iVDV"),
+    isTokenAutoRefreshEnabled: true
+  });
+}
+
 const app = initializeApp(firebaseConfig);
+initMensaAppCheck(app);
 const db = getFirestore(app);
 
 const auth = getAuth(app);
@@ -39,6 +49,7 @@ async function getMensaCheckout() {
   if (!mensaCheckoutInit) {
     mensaCheckoutInit = (async () => {
       const checkoutApp = initializeApp(firebaseConfig, "mensa-checkout");
+      initMensaAppCheck(checkoutApp);
       const checkoutAuth = getAuth(checkoutApp);
       await setPersistence(checkoutAuth, browserSessionPersistence);
       await checkoutAuth.authStateReady();
