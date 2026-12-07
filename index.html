@@ -762,28 +762,6 @@
                 </button>
               </div>
 
-              <!-- DAUERHAFTE SPEICHERUNG FÜR ALLE RECHNER -->
-              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
-                <div class="font-extrabold text-emerald-950 flex items-center gap-1.5 text-xs">
-                  <i class="ph-bold ph-laptop text-emerald-700 text-base"></i>
-                  <span>Auf anderen Rechnern nutzen / Dauerhaft im Code verankern:</span>
-                </div>
-                <p class="text-[11px] text-emerald-800 font-normal leading-relaxed">
-                  Da normale Browser-Einstellungen nur auf diesem PC gespeichert bleiben, können Sie sich hier <strong>Ihre fertig konfigurierte Webseite (HTML-Datei) herunterladen</strong>. In dieser Datei sind Ihre PayPal-Client-ID, Preise und der aktuelle Speiseplan bereits fest eingebaut!
-                </p>
-                <div class="flex flex-wrap gap-2 pt-1">
-                  <button type="button" onclick="downloadSelfContainedHTML()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="ph-bold ph-file-html text-base"></i> Fertige Webseite inkl. Einstellungen herunterladen (.html)
-                  </button>
-                  <button type="button" onclick="exportConfigToFile()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl font-bold text-xs border border-slate-300 transition flex items-center gap-1 cursor-pointer">
-                    <i class="ph-bold ph-floppy-disk"></i> Backup (.json)
-                  </button>
-                  <button type="button" onclick="document.getElementById('config-file-input').click()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl font-bold text-xs border border-slate-300 transition flex items-center gap-1 cursor-pointer">
-                    <i class="ph-bold ph-upload-simple"></i> Backup laden
-                  </button>
-                  <input type="file" id="config-file-input" accept=".json" class="hidden" onchange="importConfigFromFile(event)">
-                </div>
-              </div>
             </div>
           </div>
         </div>
