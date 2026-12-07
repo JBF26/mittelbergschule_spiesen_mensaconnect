@@ -606,6 +606,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <h2 class="text-base font-extrabold text-slate-900">Mensa-Ausgabeliste für Betreuer</h2>
+              <p id="ausgabe-list-kontext" class="text-sm font-bold text-slate-800" aria-live="polite">Kalenderwoche, Tag und Klasse werden beim Laden angezeigt.</p>
               <span class="text-xs text-slate-500">Nur bezahlte Essen werden zur Essensausgabe aufgeführt</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 no-print">
@@ -1056,6 +1057,8 @@
           currentMenu = snap.data();
           syncPrerenderedCardsWithMenu();
           updateSummary();
+          // Bei einem neuen Speiseplan auch die Druckliste sofort an die neue KW anpassen.
+          renderAusgabeList();
         }
       }, console.error);
 
@@ -2023,6 +2026,11 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
     function renderAusgabeList() {
       const day = document.getElementById('ausgabe-filter-day').value;
       const classFilter = document.getElementById('ausgabe-filter-class').value;
+      const printContext = document.getElementById('ausgabe-list-kontext');
+      if (printContext) {
+        const classText = classFilter === 'all' ? 'Alle Klassen' : `Klasse ${classFilter}`;
+        printContext.textContent = `${currentMenu.kw} · ${DAY_LABELS[day]} · ${classText}`;
+      }
       const tbody = document.getElementById('ausgabe-table-body');
       const empty = document.getElementById('ausgabe-empty-notice');
       tbody.innerHTML = '';
