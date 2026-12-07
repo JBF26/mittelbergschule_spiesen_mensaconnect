@@ -1,6 +1,9 @@
 import {
   getAuth,
   signInWithEmailAndPassword,
+  signInAnonymously,
+  setPersistence,
+  browserSessionPersistence,
   signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
@@ -29,12 +32,52 @@ const auth = getAuth(app);
 
 const functions = getFunctions(app, "europe-west1");
 
-const createPayPalOrder = httpsCallable(functions, "createPayPalOrder");
-const capturePayPalOrder = httpsCallable(functions, "capturePayPalOrder");
+// Separate Firebase-App: Eltern-Checkout verändert keine Admin-Anmeldung.
+let mensaCheckout = null;
+let mensaCheckoutInit = null;
+async function getMensaCheckout() {
+  if (!mensaCheckoutInit) {
+    mensaCheckoutInit = (async () => {
+      const checkoutApp = initializeApp(firebaseConfig, "mensa-checkout");
+      const checkoutAuth = getAuth(checkoutApp);
+      await setPersistence(checkoutAuth, browserSessionPersistence);
+      await checkoutAuth.authStateReady();
+      mensaCheckout = {auth: checkoutAuth, functions: getFunctions(checkoutApp, "europe-west1")};
+      return mensaCheckout;
+    })();
+  }
+  return mensaCheckoutInit;
+}
+let sessionPromise = null;
+async function ensureMensaCheckoutSession() {
+  if (!sessionPromise) sessionPromise = (async () => {
+    const c = await getMensaCheckout();
+    if (!c.auth.currentUser) await signInAnonymously(c.auth);
+    if (!c.auth.currentUser?.isAnonymous) throw new Error("Bestellsitzung nicht verfügbar.");
+    return c.auth.currentUser.uid;
+  })().finally(() => { sessionPromise = null; });
+  return sessionPromise;
+}
+async function checkoutCall(name, data, expectedUid) {
+  const c = await getMensaCheckout();
+  if (!expectedUid || c.auth.currentUser?.uid !== expectedUid || !c.auth.currentUser.isAnonymous) throw new Error("Bestellsitzung geändert.");
+  return httpsCallable(c.functions, name)(data);
+}
+const createPayPalOrder = (data, uid) => checkoutCall("createPayPalOrder", data, uid);
+const capturePayPalOrder = (data, uid) => checkoutCall("capturePayPalOrder", data, uid);
+const getMensaPaymentStatus = httpsCallable(functions, "getMensaPaymentStatus");
+const getMensaReleaseAdminState = httpsCallable(functions, "getMensaReleaseAdminState");
+const setMensaPaymentMode = httpsCallable(functions, "setMensaPaymentMode");
+const prepareMensaPaymentRelease = httpsCallable(functions, "prepareMensaPaymentRelease");
 
 window.mensaFirebase = { setDoc, 
   createPayPalOrder,
   capturePayPalOrder,
+  ensureMensaCheckoutSession,
+  getMensaPaymentStatus,
+  getMensaReleaseAdminState,
+  setMensaPaymentMode,
+  prepareMensaPaymentRelease,
   auth,
   signInWithEmailAndPassword,
   signOut,
