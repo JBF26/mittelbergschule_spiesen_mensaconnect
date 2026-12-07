@@ -1932,7 +1932,7 @@
         fr: { hg1: 0, hg2: 0 }
       };
 
-      orders.filter(o => o.paid).forEach(o => {
+      orders.filter(o => o.paid && o.kw === currentMenu.kw).forEach(o => {
         DAY_KEYS.forEach(day => {
           if (o.selections && o.selections[day] === 'hg1') counts[day].hg1++;
           if (o.selections && o.selections[day] === 'hg2') counts[day].hg2++;
@@ -2030,7 +2030,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       const filtered = orders.filter(o => {
         const hasMeal = o.selections && o.selections[day] && o.selections[day] !== 'none';
         const matchClass = classFilter === 'all' || o.klasse === classFilter;
-        return hasMeal && matchClass;
+        return o.paid === true && o.kw === currentMenu.kw && hasMeal && matchClass;
       });
 
       filtered.sort((a, b) => a.nachname.localeCompare(b.nachname));
