@@ -121,12 +121,12 @@
       <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-emerald-900 text-white rounded-2xl p-5 md:p-6 shadow-lg border border-slate-700/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded uppercase tracking-wide">Frist &amp; Online-Zahlung</span>
+            <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded uppercase tracking-wide"><span id="mensa-phase-label">Kennenlernphase</span></span>
             <span id="banner-kw-tag" class="bg-white/20 text-white text-xs px-2.5 py-0.5 rounded font-medium">KW 49 (30.11. – 04.12.2026)</span>
           </div>
-          <h1 id="mensa-parent-heading" class="text-xl md:text-2xl font-black text-white">Mittagessen – Bestellungen vorübergehend pausiert</h1>
+          <h1 id="mensa-parent-heading" class="text-xl md:text-2xl font-black text-white">Willkommen bei MensaConnect</h1>
           <p class="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
-            Caterer: <strong>pirrung monsterlecker</strong>. Bestellschluss für die Folgewoche ist jeweils <strong class="text-amber-300 underline">Mittwoch um 18:00 Uhr</strong>. <span id="mensa-parent-message">Neue Bestellungen und Zahlungen sind vorübergehend nicht möglich.</span>
+            Caterer: <strong>pirrung monsterlecker</strong>. Bestellschluss für die Folgewoche ist jeweils <strong class="text-amber-300 underline">Mittwoch um 18:00 Uhr</strong>. <span id="mensa-parent-message">Probieren Sie die Menüauswahl unverbindlich aus. Der angezeigte Speiseplan dient zur Orientierung. Bestellungen und Zahlungen sind derzeit nicht möglich.</span>
           </p>
         </div>
         <div class="bg-white/10 border border-white/20 rounded-2xl p-3 text-center min-w-[130px] self-start md:self-auto backdrop-blur-xs">
@@ -146,18 +146,19 @@
               <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">1</span>
               <span>Angaben zum Kind</span>
             </div>
+            <p id="mensa-personal-hint" class="text-xs text-slate-600">Während der Kennenlernphase sind die persönlichen Eingabefelder deaktiviert.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Vorname *</label>
-                <input type="text" id="order-vorname" placeholder="z. B. Leon" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                <input disabled autocomplete="off" type="text" id="order-vorname" placeholder="z. B. Leon" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nachname *</label>
-                <input type="text" id="order-nachname" placeholder="z. B. Müller" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                <input disabled autocomplete="off" type="text" id="order-nachname" placeholder="z. B. Müller" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Klasse der Mittelbergschule *</label>
-                <select id="order-klasse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                <select disabled id="order-klasse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
                   <option value="1a">Klasse 1a</option><option value="1b">Klasse 1b</option><option value="1c">Klasse 1c</option>
                   <option value="2a">Klasse 2a</option><option value="2b" selected>Klasse 2b</option><option value="2c">Klasse 2c</option>
                   <option value="3a">Klasse 3a</option><option value="3b">Klasse 3b</option><option value="4a">Klasse 4a</option>
@@ -166,11 +167,11 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">E-Mail für Beleg &amp; Bestätigung *</label>
-                <input type="email" id="order-email" placeholder="eltern@beispiel.de" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                <input disabled autocomplete="off" type="email" id="order-email" placeholder="eltern@beispiel.de" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Hinweise (Allergien, Unverträglichkeiten, kein Schweinefleisch)</label>
-                <input type="text" id="order-notiz" placeholder="z. B. Glutenfrei, Laktosearm, kein Schweinefleisch..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
+                <input disabled autocomplete="off" type="text" id="order-notiz" placeholder="z. B. Glutenfrei, Laktosearm, kein Schweinefleisch..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
               </div>
             </div>
           </div>
@@ -452,7 +453,7 @@
               <button type="button" id="btn-submit-order" onclick="openPaymentModal()" disabled aria-disabled="true" title="Bestellungen vorübergehend deaktiviert" class="w-full bg-slate-400 text-white font-bold py-3.5 px-3 rounded-xl text-xs shadow-md flex items-center justify-center gap-2 border border-slate-400 cursor-not-allowed">
                 <i class="ph-bold ph-credit-card text-xl text-emerald-200"></i>
                 <div class="text-left leading-tight">
-                  <div id="mensa-button-title" class="font-black text-sm">Bestellungen vorübergehend pausiert</div>
+                  <div id="mensa-button-title" class="font-black text-sm">Bestellbetrieb noch nicht freigegeben</div>
                   <div id="mensa-button-subtitle" class="text-[10px] text-emerald-100 font-normal">Freigabe steht aus</div>
                 </div>
               </button>
@@ -1371,13 +1372,19 @@
       const button = document.getElementById('btn-submit-order');
       if (!button) return;
       button.disabled = !open;
+      for (const id of ['order-vorname','order-nachname','order-klasse','order-email','order-notiz']) {
+        const field = document.getElementById(id);
+        if (field) field.disabled = !open;
+      }
+      document.getElementById('mensa-personal-hint').classList.toggle('hidden', open);
+      document.getElementById('mensa-phase-label').textContent = open ? 'Frist & Online-Zahlung' : 'Kennenlernphase';
       button.setAttribute('aria-disabled', String(!open));
       button.title = open ? 'Bestellung zusammenfassen' : 'Bestellungen vorübergehend deaktiviert';
       for (const c of ['bg-slate-400','border-slate-400','cursor-not-allowed']) button.classList.toggle(c, !open);
       for (const c of ['bg-emerald-700','border-emerald-700','cursor-pointer']) button.classList.toggle(c, open);
-      document.getElementById('mensa-parent-heading').textContent = open ? 'Mittagessen – jetzt bestellen' : 'Mittagessen – Bestellungen vorübergehend pausiert';
-      document.getElementById('mensa-parent-message').textContent = open ? 'Bestellungen und Zahlungen sind für die freigegebene Woche möglich.' : 'Neue Bestellungen und Zahlungen sind vorübergehend nicht möglich.';
-      document.getElementById('mensa-button-title').textContent = open ? 'Weiter zur Zahlung' : 'Bestellungen vorübergehend pausiert';
+      document.getElementById('mensa-parent-heading').textContent = open ? 'Mittagessen – jetzt bestellen' : 'Willkommen bei MensaConnect';
+      document.getElementById('mensa-parent-message').textContent = open ? 'Bestellungen und Zahlungen sind für die freigegebene Woche möglich.' : 'Probieren Sie die Menüauswahl unverbindlich aus. Der angezeigte Speiseplan dient zur Orientierung. Bestellungen und Zahlungen sind derzeit nicht möglich.';
+      document.getElementById('mensa-button-title').textContent = open ? 'Weiter zur Zahlung' : 'Bestellbetrieb noch nicht freigegeben';
       document.getElementById('mensa-button-subtitle').textContent = open ? 'Bestellung prüfen' : 'Freigabe steht aus';
     }
     async function mensaRefreshParentStatus() {
@@ -2694,5 +2701,6 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
     };
   </script>
+  <footer class="no-print text-center text-xs text-slate-600 py-5 px-4">JBF Bildungscenter · <a class="underline" href="datenschutz.html">Datenschutz</a> · <a class="underline" href="mailto:info@jbf.de">Kontakt</a></footer>
 </body>
 </html>
