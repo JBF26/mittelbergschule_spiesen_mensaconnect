@@ -1100,7 +1100,7 @@
         document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
         syncPrerenderedCardsWithMenu();
         updateSummary();
-        loadPayPalSdk();
+        updateSdkStatusPill();
         mensaSettingsConfirmed = !snap.metadata.fromCache && typeof data.price === 'number' && data.price > 0 && data.paypalMode === 'live';
         void mensaRefreshParentStatus();
       }, () => { mensaSettingsConfirmed = false; ++mensaStatusGeneration; mensaPaintParentStatus(false); });
@@ -1311,6 +1311,7 @@
 
         const script = document.createElement('script');
         script.id = 'paypal-sdk-script';
+        script.dataset.clientId = rawId;
         script.crossOrigin = "anonymous";
         script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(rawId)}&currency=EUR&components=buttons`;
         script.async = true;
@@ -1510,7 +1511,7 @@
       document.getElementById('modal-step-success').classList.add('hidden');
       document.getElementById('payment-modal').classList.remove('hidden');
 
-      if (!paypalSdkLoaded || !window.paypal) {
+      if (!paypalSdkLoaded || !window.paypal || document.getElementById('paypal-sdk-script')?.dataset.clientId !== settings.paypalClientId.trim()) {
         loadPayPalSdk(() => {
           renderOfficialPayPalButtons();
         });
@@ -2593,9 +2594,8 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
       updateSummary();
 
-      loadPayPalSdk(() => {
-        showToast("Einstellungen gespeichert & PayPal SDK aktualisiert!");
-      });
+      updateSdkStatusPill();
+      showToast("Einstellungen gespeichert!");
     }
 
     // Erzeugt eine neue, komplette HTML-Datei, in der alle aktuellen Einstellungen (PayPal-ID, Preis, Speiseplan) fest im Quellcode verankert sind
@@ -2660,7 +2660,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
           syncPrerenderedCardsWithMenu();
           renderAdminEditCards();
           updateSummary();
-          loadPayPalSdk();
+          updateSdkStatusPill();
           showToast("Einstellungen erfolgreich importiert!");
         } catch (err) {
           showToast("Ungültige JSON-Datei.", false);
@@ -2691,7 +2691,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       updateBadge();
       updateSummary();
       renderAdminEditCards();
-      loadPayPalSdk();
+      updateSdkStatusPill();
 
       document.getElementById('cfg-paypal-client-id').value = settings.paypalClientId || '';
       document.getElementById('cfg-paypal-mode').value = settings.paypalMode || 'live';
