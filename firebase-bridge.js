@@ -1,7 +1,8 @@
+import { createMensaParentClient } from "./mensa-parent-client.mjs";
 import {
   getAuth,
   signInWithEmailAndPassword,
-  signInAnonymously,
+  createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, reload, getIdToken, onAuthStateChanged,
   setPersistence,
   browserSessionPersistence,
   signOut
@@ -17,6 +18,15 @@ import {
 
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
 
+// Development checkpoint. Never turn on before explicit release approval.
+// Separate release gates: legacy infrastructure and new parent/finance UI.
+export const BASE_FIREBASE_ENABLED = true;
+// Separate lokale Freigabestufen. Serverautorisierung bleibt massgeblich.
+export const ADMIN_FRONTEND_ENABLED = false;
+export const PARENT_FRONTEND_ENABLED = false;
+export const ORDER_FRONTEND_ENABLED = false;
+window.mensaFrontend = Object.freeze({enabled: false});
+if (BASE_FIREBASE_ENABLED) {
 const firebaseConfig = {
   apiKey: "AIzaSyDZyzV1FfeV_5V6VIaeFDluPOSpKjVMsJE",
   authDomain: "mensa-mittelbergschule.firebaseapp.com",
@@ -42,10 +52,12 @@ const auth = getAuth(app);
 
 const functions = getFunctions(app, "europe-west1");
 
+if (ADMIN_FRONTEND_ENABLED || PARENT_FRONTEND_ENABLED) {
 // Separate Firebase-App: Eltern-Checkout verändert keine Admin-Anmeldung.
 let mensaCheckout = null;
 let mensaCheckoutInit = null;
 async function getMensaCheckout() {
+  if (!PARENT_FRONTEND_ENABLED) throw new Error('Elternzugänge noch gesperrt.');
   if (!mensaCheckoutInit) {
     mensaCheckoutInit = (async () => {
       const checkoutApp = initializeApp(firebaseConfig, "mensa-checkout");
@@ -59,23 +71,50 @@ async function getMensaCheckout() {
   }
   return mensaCheckoutInit;
 }
-let sessionPromise = null;
-async function ensureMensaCheckoutSession() {
-  if (!sessionPromise) sessionPromise = (async () => {
-    const c = await getMensaCheckout();
-    if (!c.auth.currentUser) await signInAnonymously(c.auth);
-    if (!c.auth.currentUser?.isAnonymous) throw new Error("Bestellsitzung nicht verfügbar.");
-    return c.auth.currentUser.uid;
-  })().finally(() => { sessionPromise = null; });
-  return sessionPromise;
-}
-async function checkoutCall(name, data, expectedUid) {
+// Use only verified, non-anonymous parents, on the separate named Firebase app.
+let parentClientPromise;
+async function getParentClient() {
   const c = await getMensaCheckout();
-  if (!expectedUid || c.auth.currentUser?.uid !== expectedUid || !c.auth.currentUser.isAnonymous) throw new Error("Bestellsitzung geändert.");
-  return httpsCallable(c.functions, name)(data);
+  if (!parentClientPromise) parentClientPromise = createMensaParentClient({auth:c.auth,functions:c.functions,sdk:{createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,reload,getIdToken,httpsCallable}});
+  return parentClientPromise;
 }
-const createPayPalOrder = (data, uid) => checkoutCall("createPayPalOrder", data, uid);
-const capturePayPalOrder = (data, uid) => checkoutCall("capturePayPalOrder", data, uid);
+async function parentIdentity() {
+  const c=await getMensaCheckout(),u=c.auth.currentUser;
+  if (!u||u.isAnonymous) throw new Error('Bitte mit Elternkonto anmelden.');
+  await reload(u);
+  if (c.auth.currentUser!==u||!u.emailVerified) throw new Error('Bitte E-Mail-Adresse bestätigen.');
+  await getIdToken(u,true);
+  if(c.auth.currentUser!==u) throw new Error('Anmeldesitzung geändert.');
+  return {uid:u.uid,email:u.email};
+}
+const parentNames=new Set(['mensaGetPaymentResolution','mensaGetChildWallet','mensaQuoteWalletOrder','mensaConfirmWalletOrder','createPayPalOrder','capturePayPalOrder','mensaCreatePayPalTopup','mensaCapturePayPalTopup','mensaCancelPayPalPayment']);
+const adminNames=new Set(['mensaPreviewReconciliationAdmin','mensaArchiveReconciliationAdmin','mensaReadReconciliationAdmin','mensaVerifyPayPalRefundAdmin','mensaVerifyPayPalDisputeAdmin','mensaInspectRefundCasesAdmin','mensaApplyTopupRefundAdmin','mensaApplyMealRefundAdmin','mensaReleaseReturnAdmin','mensaCloseChildAdmin','mensaListOpenFinanceCasesAdmin','mensaVoidWalletOrderAdmin','mensaReserveReturnAdmin','mensaRecordReturnAdmin','mensaOpenProviderReviewAdmin','mensaGetChildFinanceAdmin','mensaMonthlyReportAdmin','mensaCreateChild','mensaListChildrenAdmin','mensaGetChildAdmin','mensaUpdateChildAdmin','mensaIssueParentInvite','mensaRevokeParentInvite','mensaListChildParentsAdmin','mensaRevokeParentAccessAdmin','mensaBookBankCredit','mensaSetButApproval','mensaBookButCredit','mensaRecoverPayPalPayment','mensaRecoverPayPalCreate','mensaCancelPayPalPayment']);
+async function parentCall(name,data,expectedUid) {
+  if(!PARENT_FRONTEND_ENABLED) throw new Error('Elternzugänge noch gesperrt.');
+  if(!parentNames.has(name)) throw new Error('Unbekannte Elternfunktion.');
+  if(!ORDER_FRONTEND_ENABLED && !['mensaGetPaymentResolution','mensaGetChildWallet'].includes(name)) throw new Error('Bestellungen und Zahlungen noch gesperrt.');
+  const c=await getMensaCheckout(),id=await parentIdentity();
+  if(id.uid!==expectedUid) throw new Error('Anmeldesitzung geändert.');
+  const result=await httpsCallable(c.functions,name)(data);
+  if(c.auth.currentUser?.uid!==expectedUid) throw new Error('Anmeldesitzung geändert.');
+  return result.data;
+}
+async function adminCall(name,data,expectedUid) {
+  if(!ADMIN_FRONTEND_ENABLED) throw new Error('Neue Verwaltung noch gesperrt.');
+  if(!adminNames.has(name)||!expectedUid||auth.currentUser?.uid!==expectedUid) throw new Error('Verwaltungssitzung geändert.');
+  const u=auth.currentUser;await getIdToken(u,true);
+  if(auth.currentUser!==u) throw new Error('Verwaltungssitzung geändert.');
+  const result=await httpsCallable(functions,name)(data);
+  if(auth.currentUser!==u) throw new Error('Verwaltungssitzung geändert.');
+  return result.data;
+}
+window.mensaFrontend=Object.freeze({enabled:true,adminEnabled:ADMIN_FRONTEND_ENABLED,parentEnabled:PARENT_FRONTEND_ENABLED,orderEnabled:PARENT_FRONTEND_ENABLED&&ORDER_FRONTEND_ENABLED,getParentClient,parentIdentity,parentCall,adminCall,adminUid:()=>ADMIN_FRONTEND_ENABLED?(auth.currentUser?.uid??null):null,
+  async watchParent(fn){const c=await getMensaCheckout();return onAuthStateChanged(c.auth,u=>fn(u&&!u.isAnonymous?{uid:u.uid,emailVerified:u.emailVerified}:null));},
+  watchAdmin:fn=>{if(!ADMIN_FRONTEND_ENABLED)throw new Error("Neue Verwaltung noch gesperrt.");return onAuthStateChanged(auth,u=>fn(u?.uid??null));}});
+} // end of new frontend gate
+// Legacy unbound checkout is intentionally disabled, even if an old UI calls it.
+const ensureMensaCheckoutSession=()=>Promise.reject(new Error('Alte Bestellsitzung deaktiviert.'));
+const createPayPalOrder=ensureMensaCheckoutSession, capturePayPalOrder=ensureMensaCheckoutSession;
 const getMensaPaymentStatus = httpsCallable(functions, "getMensaPaymentStatus");
 const getMensaReleaseAdminState = httpsCallable(functions, "getMensaReleaseAdminState");
 const setMensaPaymentMode = httpsCallable(functions, "setMensaPaymentMode");
@@ -102,3 +141,5 @@ window.mensaFirebase = { setDoc,
 };
 
 console.log("MensaConnect: Firebase vorbereitet.");
+
+} // end of base Firebase gate

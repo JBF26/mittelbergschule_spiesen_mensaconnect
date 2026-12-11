@@ -121,12 +121,12 @@
       <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-emerald-900 text-white rounded-2xl p-5 md:p-6 shadow-lg border border-slate-700/50 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded uppercase tracking-wide">Frist &amp; Online-Zahlung</span>
+            <span class="bg-amber-400 text-slate-950 font-black text-[11px] px-2 py-0.5 rounded uppercase tracking-wide"><span id="mensa-phase-label">Vorbereitung</span></span>
             <span id="banner-kw-tag" class="bg-white/20 text-white text-xs px-2.5 py-0.5 rounded font-medium">KW 49 (30.11. – 04.12.2026)</span>
           </div>
-          <h1 id="mensa-parent-heading" class="text-xl md:text-2xl font-black text-white">Mittagessen – Bestellungen vorübergehend pausiert</h1>
+          <h1 id="mensa-parent-heading" class="text-xl md:text-2xl font-black text-white">Willkommen bei MensaConnect</h1>
           <p class="text-slate-300 text-xs md:text-sm mt-1 max-w-2xl">
-            Caterer: <strong>pirrung monsterlecker</strong>. Bestellschluss für die Folgewoche ist jeweils <strong class="text-amber-300 underline">Mittwoch um 18:00 Uhr</strong>. <span id="mensa-parent-message">Neue Bestellungen und Zahlungen sind vorübergehend nicht möglich.</span>
+            Caterer: <strong>pirrung monsterlecker</strong>. Die erste Bestellfrist wird nach der persönlichen Einführung und Freigabe bekanntgegeben. <span id="mensa-parent-message">MensaConnect wird für den Start im Januar vorbereitet. Der bisherige Speiseplan ist nur eine Vorschau, kein Januarspeiseplan. Bestellungen und Zahlungen sind derzeit nicht möglich.</span>
           </p>
         </div>
         <div class="bg-white/10 border border-white/20 rounded-2xl p-3 text-center min-w-[130px] self-start md:self-auto backdrop-blur-xs">
@@ -140,41 +140,11 @@
         <!-- Links: Kind-Angaben & Vorgerenderte Menükarten -->
         <div class="lg:col-span-2 space-y-6">
           
-          <!-- 1. Stammdaten Kind -->
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
-            <div class="flex items-center gap-2 pb-2 border-b border-slate-100 font-bold text-slate-900 text-sm">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs flex items-center justify-center font-bold">1</span>
-              <span>Angaben zum Kind</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Vorname *</label>
-                <input type="text" id="order-vorname" placeholder="z. B. Leon" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nachname *</label>
-                <input type="text" id="order-nachname" placeholder="z. B. Müller" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Klasse der Mittelbergschule *</label>
-                <select id="order-klasse" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
-                  <option value="1a">Klasse 1a</option><option value="1b">Klasse 1b</option><option value="1c">Klasse 1c</option>
-                  <option value="2a">Klasse 2a</option><option value="2b" selected>Klasse 2b</option><option value="2c">Klasse 2c</option>
-                  <option value="3a">Klasse 3a</option><option value="3b">Klasse 3b</option><option value="4a">Klasse 4a</option>
-                  <option value="4b">Klasse 4b</option><option value="4c">Klasse 4c</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">E-Mail für Beleg &amp; Bestätigung *</label>
-                <input type="email" id="order-email" placeholder="eltern@beispiel.de" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Hinweise (Allergien, Unverträglichkeiten, kein Schweinefleisch)</label>
-                <input type="text" id="order-notiz" placeholder="z. B. Glutenfrei, Laktosearm, kein Schweinefleisch..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none transition">
-              </div>
-            </div>
+          <!-- v1.3: verified parent and child selection, no free-entry child identity -->
+          <div id="mensa-parent-panel" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4 no-print">
+            <h2 class="font-bold text-slate-900">Elternzugang und Mensa-Guthaben</h2>
+            <p class="text-sm text-slate-600">Elternzugänge werden nach der persönlichen Einführung freigegeben.</p>
           </div>
-
           <!-- 2. Speiseplan Montag bis Freitag (FEST IM HTML VORGERENDERT) -->
           <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center justify-between pb-2 border-b border-slate-100 font-bold text-slate-900 text-sm">
@@ -184,6 +154,8 @@
               </div>
               <span class="text-xs text-slate-500 font-normal">Tage frei wählbar</span>
             </div>
+
+            <p id="mensa-menu-preview-notice" role="status" class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs font-medium text-amber-900">Speiseplan-Vorschau: bisheriger Plan, nicht als aktueller Speiseplan bestätigt. Kein Januarspeiseplan.</p>
 
             <!-- CONTAINER MIT FESTEM HTML FÜR JEDEN TAG -->
             <div id="meal-cards-container" class="space-y-4">
@@ -452,19 +424,19 @@
               <button type="button" id="btn-submit-order" onclick="openPaymentModal()" disabled aria-disabled="true" title="Bestellungen vorübergehend deaktiviert" class="w-full bg-slate-400 text-white font-bold py-3.5 px-3 rounded-xl text-xs shadow-md flex items-center justify-center gap-2 border border-slate-400 cursor-not-allowed">
                 <i class="ph-bold ph-credit-card text-xl text-emerald-200"></i>
                 <div class="text-left leading-tight">
-                  <div id="mensa-button-title" class="font-black text-sm">Bestellungen vorübergehend pausiert</div>
+                  <div id="mensa-button-title" class="font-black text-sm">Bestellbetrieb noch nicht freigegeben</div>
                   <div id="mensa-button-subtitle" class="text-[10px] text-emerald-100 font-normal">Freigabe steht aus</div>
                 </div>
               </button>
 
-              <div class="flex items-center justify-center gap-3 pt-2 text-slate-400 text-xs">
+              <div id="mensa-payment-methods" hidden style="display:none" class="flex items-center justify-center gap-3 pt-2 text-slate-400 text-xs">
                 <span class="flex items-center gap-1 font-bold text-slate-600"><i class="ph-fill ph-paypal-logo text-[#003087] text-sm"></i> PayPal</span>
                 <span class="text-slate-300">•</span>
                 <span class="flex items-center gap-1 font-bold text-slate-600"><i class="ph-fill ph-credit-card text-slate-700 text-sm"></i> Visa / Mastercard</span>
               </div>
 
               <div class="text-[10px] text-emerald-800 bg-emerald-50 border border-emerald-200/60 p-2 rounded-xl text-center flex items-center justify-center gap-1.5 mt-2">
-                <i class="ph-fill ph-check-circle text-emerald-600"></i> Sofortige Buchung &amp; automatische Erfassung im Mensa-System
+                <i class="ph-fill ph-info text-emerald-600"></i> <span id="mensa-booking-notice">Bestellungen und Zahlungen sind derzeit gesperrt.</span>
               </div>
             </div>
           </div>
@@ -480,7 +452,7 @@
             <h1 class="text-lg md:text-xl font-black text-slate-900">Verwaltung Mittelbergschule</h1>
             <span id="admin-kw-badge" class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-bold">KW 49</span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">Online-Zahlungseingänge, Caterer-Meldung, PDF-Import &amp; Mensa-Ausgabeliste</p>
+          <p class="text-xs text-slate-500 mt-0.5">Kinderverwaltung, Buchungen, Caterer-Meldung, PDF-Import &amp; Mensa-Ausgabeliste</p>
         </div>
 
         <div class="flex flex-wrap gap-1 bg-slate-100 p-1.5 rounded-xl border border-slate-200 text-xs font-bold">
@@ -496,28 +468,32 @@
           <button type="button" onclick="switchAdminTab('pdfimport')" id="tab-btn-pdfimport" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer">
             <i class="ph-bold ph-file-arrow-up text-indigo-600"></i> PDF-Speiseplan Import
           </button>
+          <button type="button" onclick="switchAdminTab('kinder')" id="tab-btn-kinder" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer"><i class="ph-bold ph-users text-emerald-600"></i> Kinder &amp; Guthaben</button>
           <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer">
             <i class="ph-bold ph-gear text-slate-500"></i> Einstellungen (PayPal)
           </button>
         </div>
       </div>
 
+      <div id="sub-kinder" class="hidden space-y-4 no-print"><div id="mensa-admin-panel" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs"></div></div>
+
       <!-- TAB 1: KASSE & BUCHUNGEN -->
       <div id="sub-kasse" class="space-y-4">
+        <div id="mensa-finance-panel" class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4 no-print"></div>
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <div class="flex items-center gap-2">
-                <h2 class="text-base font-extrabold text-slate-900">Online-Zahlungseingänge</h2>
+                <h2 class="text-base font-extrabold text-slate-900">Verbindlich finanzierte Essensbestellungen</h2>
                 <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                   <i class="ph-bold ph-shield-check"></i> Automatisch autorisiert
                 </span>
               </div>
-              <p class="text-xs text-slate-500">Übersicht aller online bezahlten Essen inklusive PayPal Transaktions-ID</p>
+              <p class="text-xs text-slate-500">Bestellhistorie aller Finanzierungsarten; keine Summe der Zahlungseingänge</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <div class="bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
-                Eingenommen: <strong id="kasse-total-sum" class="text-emerald-700 font-black text-sm ml-1">33,30 €</strong>
+                Bestellwert: <strong id="kasse-total-sum" class="text-emerald-700 font-black text-sm ml-1">0,00 €</strong>
               </div>
               <button type="button" onclick="exportOrdersToCSV()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1 border border-slate-300 transition cursor-pointer">
                 <i class="ph-bold ph-download-simple"></i> CSV Export
@@ -701,7 +677,7 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" class="px-4 py-2 bg-slate-200 rounded-xl text-sm font-bold" onclick="mensaRefreshRelease()">Status abrufen</button>
             <button type="button" class="px-4 py-2 bg-slate-200 rounded-xl text-sm font-bold" onclick="mensaSetRelease('paused')">Pausieren</button>
-            <button type="button" class="px-4 py-2 bg-emerald-700 text-white rounded-xl text-sm font-bold" onclick="mensaSetRelease('live')">Freigeben</button>
+            <button type="button" class="px-4 py-2 bg-emerald-700 text-white rounded-xl text-sm font-bold" id="mensa-release-live-button" disabled onclick="mensaSetRelease('live')">Freigeben</button>
           </div>
         </div>
         <!-- ADMIN-PASSWORT: nur nach authentifizierter Admin-Anmeldung zugänglich. -->
@@ -741,7 +717,7 @@
                 </label>
                 <input type="text" id="cfg-paypal-client-id" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="z. B. AeA1... (aus developer.paypal.com)">
                 <p class="text-[11px] text-slate-500 mt-1 font-normal leading-relaxed">
-                  <strong>Wichtig für echte Zahlungen:</strong> Loggen Sie sich auf <a href="https://developer.paypal.com" target="_blank" class="text-blue-700 underline font-bold">developer.paypal.com</a> ein &rarr; <em>Apps &amp; Credentials</em> &rarr; <strong>Client ID</strong> hier einfügen. Dadurch öffnet sich beim Bestellen das echte PayPal-Bankfenster!
+                  Die Client-ID ist öffentlich, aber keine Zahlungsfreigabe. Änderungen nur durch die zuständige Administration nach technischer Zuordnung des Händlerkontos. Keine geheimen Zugangsdaten eintragen.
                 </p>
               </div>
 
@@ -1064,7 +1040,8 @@
     window.addEventListener('load', () => {
       const fb = window.mensaFirebase;
       if (!fb) {
-        console.error('Firebase nicht verfügbar');
+        // In the explicitly locked development version no Firebase instance exists.
+        if (window.mensaFrontend?.enabled === true) console.error('Firebase nicht verfügbar');
         return;
       }
 
@@ -1099,7 +1076,7 @@
         document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
         syncPrerenderedCardsWithMenu();
         updateSummary();
-        loadPayPalSdk();
+        updateSdkStatusPill();
         mensaSettingsConfirmed = !snap.metadata.fromCache && typeof data.price === 'number' && data.price > 0 && data.paypalMode === 'live';
         void mensaRefreshParentStatus();
       }, () => { mensaSettingsConfirmed = false; ++mensaStatusGeneration; mensaPaintParentStatus(false); });
@@ -1225,6 +1202,7 @@
     }
 
     function chooseMeal(day, choice) {
+      window.mensaUi?.invalidateQuote();
       selectedMeals[day] = choice;
 
       ['hg1', 'hg2', 'none'].forEach(type => {
@@ -1282,6 +1260,11 @@
     function updateSdkStatusPill() {
       const pill = document.getElementById('sdk-status-pill');
       if (!pill) return;
+      if (window.mensaFrontend?.orderEnabled !== true) {
+        pill.innerText = "Bestellungen und Zahlungen gesperrt";
+        pill.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700";
+        return;
+      }
       const hasRealId = settings.paypalClientId && settings.paypalClientId.trim().length > 10;
       if (hasRealId) {
         pill.innerText = settings.paypalMode === 'live' ? "PayPal Live-Konto aktiv" : "PayPal Sandbox-Konto aktiv";
@@ -1294,6 +1277,11 @@
 
     // Lädt das offizielle PayPal JavaScript SDK nur dann, wenn eine echte Client-ID hinterlegt wurde (verhindert Cross-Origin Script Errors)
     function loadPayPalSdk(onLoadedCallback) {
+      if (window.mensaFrontend?.orderEnabled !== true) {
+        paypalSdkLoaded = false;
+        if (typeof onLoadedCallback === 'function') onLoadedCallback();
+        return;
+      }
       const rawId = settings.paypalClientId ? settings.paypalClientId.trim() : "";
       const existingScript = document.getElementById('paypal-sdk-script');
       if (existingScript) existingScript.remove();
@@ -1310,6 +1298,7 @@
 
         const script = document.createElement('script');
         script.id = 'paypal-sdk-script';
+        script.dataset.clientId = rawId;
         script.crossOrigin = "anonymous";
         script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(rawId)}&currency=EUR&components=buttons`;
         script.async = true;
@@ -1368,22 +1357,37 @@
     let mensaMenuConfirmed = false;
     let mensaSettingsConfirmed = false;
     function mensaPaintParentStatus(open) {
+      open = open === true && window.mensaFrontend?.orderEnabled === true;
+      const releaseButton = document.getElementById('mensa-release-live-button');
+      if (releaseButton) releaseButton.disabled = window.mensaFrontend?.orderEnabled !== true;
       const button = document.getElementById('btn-submit-order');
       if (!button) return;
-      button.disabled = !open;
-      button.setAttribute('aria-disabled', String(!open));
-      button.title = open ? 'Bestellung zusammenfassen' : 'Bestellungen vorübergehend deaktiviert';
-      for (const c of ['bg-slate-400','border-slate-400','cursor-not-allowed']) button.classList.toggle(c, !open);
-      for (const c of ['bg-emerald-700','border-emerald-700','cursor-pointer']) button.classList.toggle(c, open);
-      document.getElementById('mensa-parent-heading').textContent = open ? 'Mittagessen – jetzt bestellen' : 'Mittagessen – Bestellungen vorübergehend pausiert';
-      document.getElementById('mensa-parent-message').textContent = open ? 'Bestellungen und Zahlungen sind für die freigegebene Woche möglich.' : 'Neue Bestellungen und Zahlungen sind vorübergehend nicht möglich.';
-      document.getElementById('mensa-button-title').textContent = open ? 'Weiter zur Zahlung' : 'Bestellungen vorübergehend pausiert';
-      document.getElementById('mensa-button-subtitle').textContent = open ? 'Bestellung prüfen' : 'Freigabe steht aus';
+      window.mensaUi?.setReleaseOpen(open === true);
+      const ready = open === true && window.mensaUi?.canOrder() === true;
+      button.disabled = !ready;
+      button.setAttribute('aria-disabled', String(!ready));
+      button.title = ready ? 'Bestellung prüfen' : 'Bestellungen vorübergehend deaktiviert';
+      for (const c of ['bg-slate-400','border-slate-400','cursor-not-allowed']) button.classList.toggle(c, !ready);
+      for (const c of ['bg-emerald-700','border-emerald-700','cursor-pointer']) button.classList.toggle(c, ready);
+      document.getElementById('mensa-phase-label').textContent = open ? 'Bestellphase' : 'Vorbereitung';
+      document.getElementById('mensa-parent-heading').textContent = open ? 'Mittagessen – jetzt bestellen' : 'Willkommen bei MensaConnect';
+      document.getElementById('mensa-parent-message').textContent = open ? 'Bestellungen für die freigegebene Woche sind mit bestätigtem Elternkonto möglich.' : (mensaMenuConfirmed ? 'Bestellungen und Zahlungen sind derzeit nicht möglich. Der angezeigte Speiseplan ist keine Bestellfreigabe. Die erste Bestellfrist wird gesondert bekanntgegeben.' : 'MensaConnect wird für den Start im Januar vorbereitet. Der bisherige Speiseplan ist nur eine Vorschau, kein Januarspeiseplan. Bestellungen und Zahlungen sind derzeit nicht möglich.');
+      document.getElementById('mensa-button-title').textContent = ready ? 'Bestellung & Zahlungsart prüfen' : 'Bestellung noch nicht möglich';
+      document.getElementById('mensa-button-subtitle').textContent = ready ? 'Guthaben, Kostenübernahme oder PayPal' : 'Freigabe und Kindzuordnung erforderlich';
+      const previewNotice = document.getElementById('mensa-menu-preview-notice');
+      previewNotice.hidden = mensaMenuConfirmed === true;
+      previewNotice.style.display = mensaMenuConfirmed === true ? 'none' : '';
+      const paymentMethods = document.getElementById('mensa-payment-methods');
+      paymentMethods.hidden = !ready;
+      paymentMethods.style.display = ready ? '' : 'none';
+      document.getElementById('mensa-booking-notice').textContent = ready
+        ? 'Eine Bestellung gilt erst nach bestätigtem Abschluss als gebucht.'
+        : 'Bestellungen und Zahlungen sind derzeit nicht verfügbar.';
     }
     async function mensaRefreshParentStatus() {
       const generation = ++mensaStatusGeneration;
       const kw = currentMenu.kw;
-      const eligible = mensaMenuConfirmed && mensaSettingsConfirmed && settings.paypalMode === 'live';
+      const eligible = window.mensaFrontend?.orderEnabled === true && mensaMenuConfirmed && mensaSettingsConfirmed && settings.paypalMode === 'live';
       if (!eligible) { mensaPaintParentStatus(false); return; }
       let open = false;
       try { open = !sessionStorage.getItem(mensaPendingKey) && await mensaIsOpen(kw); } catch (_) {}
@@ -1420,6 +1424,10 @@
     }
     async function mensaSetRelease(mode) {
       const status = document.getElementById('mensa-release-status');
+      if (mode === 'live' && window.mensaFrontend?.orderEnabled !== true) {
+        status.textContent = 'Bestellungen und Zahlungen sind in dieser Betriebsstufe gesperrt.';
+        return;
+      }
       const d = await mensaRefreshRelease();
       if (!d) return;
       if (mode === 'live' && (!d.kw || !window.confirm(`Bestellungen und echte PayPal-Zahlungen für ${d.kw} innerhalb der vorbereiteten Frist freigeben?`))) return;
@@ -1430,186 +1438,10 @@
       } catch (_) { status.textContent = 'Änderung nicht bestätigt. Bitte Status erneut abrufen; für eine Freigabe ggf. neu anmelden.'; }
     }
     async function openPaymentModal() {
-      if (mensaCheckoutOpening) return;
-      mensaCheckoutOpening = true;
-      let checkoutRelease = null;
-      try {
-        if (sessionStorage.getItem(mensaPendingKey)) {
-          showValidation("Eine frühere Zahlung ist noch nicht bestätigt. Bitte keine neue Zahlung starten und die Schule kontaktieren.");
-          return;
-        }
-        const kw = currentMenu.kw;
-        checkoutRelease = await mensaReadOpen(kw);
-        if (!mensaMenuConfirmed || !mensaSettingsConfirmed || settings.paypalMode !== 'live' || !checkoutRelease || currentMenu.kw !== kw) {
-          showValidation("Bestellungen sind vorübergehend pausiert. Bitte versuchen Sie es später erneut.");
-          return;
-        }
-        if (typeof crypto.randomUUID !== 'function') throw new Error('Bestellkennung nicht verfügbar');
-      } catch (_) {
-        showValidation("Bestellungen sind derzeit nicht verfügbar.");
-        return;
-      } finally { mensaCheckoutOpening = false; }
-      const hint = document.getElementById('validation-hint');
-      if (hint) hint.classList.add('hidden');
-
-      const vorname = document.getElementById('order-vorname').value.trim();
-      const nachname = document.getElementById('order-nachname').value.trim();
-      const email = document.getElementById('order-email').value.trim();
-      const klasse = document.getElementById('order-klasse').value;
-      const notiz = document.getElementById('order-notiz').value.trim();
-
-      const activeDays = DAY_KEYS.filter(d => selectedMeals[d] !== 'none').length;
-
-      if (!vorname || !nachname) {
-        showValidation("Bitte geben Sie Vor- und Nachname des Kindes ein.");
-        return;
-      }
-      if (!email || !email.includes('@')) {
-        showValidation("Bitte geben Sie eine gültige E-Mail-Adresse für den Beleg ein.");
-        return;
-      }
-      if (activeDays === 0) {
-        showValidation("Bitte wählen Sie für mindestens einen Wochentag ein Hauptgericht aus.");
-        return;
-      }
-
-      const total = activeDays * settings.price;
-      const orderId = 'MB-' + Math.floor(1000 + Math.random() * 9000);
-
-      currentOrderPending = {
-        checkoutRequestId: crypto.randomUUID(),
-        releaseRevision: checkoutRelease.revision,
-        expectedPriceCents: checkoutRelease.priceCents,
-        expectedMenuFingerprint: checkoutRelease.menuFingerprint,
-        orderId,
-        vorname,
-        nachname,
-        klasse,
-        email,
-        notiz,
-        total,
-        activeDays,
-        kw: currentMenu.kw,
-        selections: { ...selectedMeals }
-      };
-
-      document.getElementById('modal-child-name').innerText = `${vorname} ${nachname}`;
-      document.getElementById('modal-child-class').innerText = `Klasse ${klasse}`;
-      document.getElementById('modal-child-email').innerText = email;
-      document.getElementById('modal-child-notes').innerText = notiz || 'Keine Angaben';
-      document.getElementById('modal-total-sum').innerText = formatEUR(total);
-
-      document.getElementById('modal-step-checkout').classList.remove('hidden');
-      document.getElementById('modal-step-success').classList.add('hidden');
-      document.getElementById('payment-modal').classList.remove('hidden');
-
-      if (!paypalSdkLoaded || !window.paypal) {
-        loadPayPalSdk(() => {
-          renderOfficialPayPalButtons();
-        });
-      } else {
-        renderOfficialPayPalButtons();
-      }
+      if (!window.mensaUi) { showValidation('Bestellungen sind derzeit nicht verfügbar.'); return; }
+      await window.mensaUi.startOrder();
     }
-
-    async function renderOfficialPayPalButtons() {
-      const checkout = currentOrderPending;
-      if (!checkout || !await mensaIsOpen(checkout.kw) || currentOrderPending !== checkout) return;
-      let checkoutUid = null;
-      let approvedOrderId = null;
-      let creating = false;
-      const container = document.getElementById('paypal-button-container');
-      const errorHint = document.getElementById('paypal-error-hint');
-      errorHint.classList.add('hidden');
-
-      function showPayPalError(message) {
-        errorHint.textContent = message;
-        errorHint.classList.remove('hidden');
-      }
-
-      if (window.paypal && typeof window.paypal.Buttons === 'function') {
-        container.innerHTML = '';
-        try {
-          window.paypal.Buttons({
-            style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'pay' },
-
-            createOrder: async function() {
-              const fb = window.mensaFirebase;
-              if (!fb || !fb.createPayPalOrder || !currentOrderPending) {
-                throw new Error('Firebase oder Bestellung nicht verfuegbar.');
-              }
-              const order = checkout;
-              if (currentOrderPending !== order || creating || approvedOrderId) {
-                if (currentOrderPending === order && approvedOrderId) return approvedOrderId;
-                throw new Error('Bestellung bereits gestartet oder geändert.');
-              }
-              creating = true;
-              try {
-              const release = await mensaReadOpen(order.kw);
-              if (!release || release.revision !== order.releaseRevision || release.priceCents !== order.expectedPriceCents || release.menuFingerprint !== order.expectedMenuFingerprint) throw new Error('Bestellfreigabe geändert.');
-              checkoutUid = await fb.ensureMensaCheckoutSession();
-              if (currentOrderPending !== order) throw new Error('Bestellung geändert.');
-              const pending = sessionStorage.getItem(mensaPendingKey);
-              if (pending && pending !== order.checkoutRequestId) throw new Error('Ungeklärte Zahlung.');
-              sessionStorage.setItem(mensaPendingKey, order.checkoutRequestId);
-              const result = await fb.createPayPalOrder({
-                checkoutRequestId: order.checkoutRequestId,
-                releaseRevision: order.releaseRevision,
-                expectedPriceCents: order.expectedPriceCents,
-                expectedMenuFingerprint: order.expectedMenuFingerprint,
-                vorname: order.vorname,
-                nachname: order.nachname,
-                klasse: order.klasse,
-                email: order.email,
-                notiz: order.notiz,
-                kw: order.kw,
-                selections: order.selections
-              }, checkoutUid);
-              if (!result.data || !result.data.paypalOrderId) {
-                throw new Error('PayPal-Bestellnummer fehlt.');
-              }
-              approvedOrderId = result.data.paypalOrderId;
-              return approvedOrderId;
-              } finally { creating = false; }
-            },
-
-            onApprove: async function(data) {
-              const fb = window.mensaFirebase;
-              if (!fb || !fb.capturePayPalOrder || !data.orderID) {
-                throw new Error('Zahlungsbestaetigung nicht moeglich.');
-              }
-              try {
-                if (!checkoutUid || data.orderID !== approvedOrderId || currentOrderPending !== checkout) throw new Error('Bestellsitzung geändert.');
-                const result = await fb.capturePayPalOrder({
-                  paypalOrderId: data.orderID
-                }, checkoutUid);
-                if (result.data?.success !== true || !result.data.captureId) {
-                  throw new Error('Zahlung nicht bestaetigt.');
-                }
-                showVerifiedPayPalSuccess(data.orderID, result.data.captureId);
-                if (sessionStorage.getItem(mensaPendingKey) === checkout.checkoutRequestId) sessionStorage.removeItem(mensaPendingKey);
-                void mensaRefreshParentStatus();
-              } catch (err) {
-                console.error('PayPal-Capture-Status unklar:', err);
-                showPayPalError(
-                  'Der Zahlungsstatus konnte nicht eindeutig bestaetigt werden. Bitte keine erneute Zahlung starten. Wenden Sie sich an die Schule, damit die Zahlung geprueft werden kann.'
-                );
-              }
-            },
-
-            onError: function(err) {
-              console.warn('PayPal-Sandbox-Fehler:', err);
-              showPayPalError(
-                'Bei PayPal ist ein Fehler aufgetreten. Der Zahlungsstatus ist moeglicherweise unklar. Bitte keine erneute Zahlung starten und wenden Sie sich zur Pruefung an die Schule.'
-              );
-            }
-          }).render('#paypal-button-container');
-        } catch (err) {
-          console.error('PayPal-Button-Fehler:', err);
-          showPayPalError('PayPal-Buttons konnten nicht geladen werden.');
-        }
-      }
-    }
+    function renderOfficialPayPalButtons() { /* unbound legacy checkout disabled */ }
 
     function closePaymentModal() {
       document.getElementById('payment-modal').classList.add('hidden');
@@ -1808,6 +1640,7 @@
 
     // Admin Authentifizierung
     function requestAdminAccess() {
+      if (!window.mensaFirebase?.auth) { showToast('Vorbereitung: Verwaltungsanmeldung gesperrt.', false); return; }
       document.getElementById('admin-pin-error').classList.add('hidden');
       document.getElementById('admin-pin-input').value = '';
       document.getElementById('admin-pin-modal').classList.remove('hidden');
@@ -1859,7 +1692,7 @@
     let unsubscribeAdminOrders = null;
     let activeAdminOrdersToken = null;
 
-    // Nur nach erfolgreicher Firebase-Admin-Anmeldung: bezahlte Bestellungen lesen.
+    // Nur nach erfolgreicher Firebase-Admin-Anmeldung: bezahlte und stornierte Bestellungen lesen.
     function startAdminOrderListener() {
       clearAdminOrderView();
       const fb = window.mensaFirebase;
@@ -1872,7 +1705,7 @@
       const activeUser = fb.auth.currentUser;
       const paidQuery = fb.query(
         fb.collection(fb.db, 'orders'),
-        fb.where('status', '==', 'paid')
+        fb.where('status', 'in', ['paid','voided'])
       );
       // Auch bereits eingetroffene, aber inzwischen ungültige Rückrufe ignorieren.
       const listenerToken = {};
@@ -1880,7 +1713,7 @@
       unsubscribeAdminOrders = fb.onSnapshot(paidQuery, snapshot => {
         if (activeAdminOrdersToken !== listenerToken ||
             fb.auth.currentUser !== activeUser) return;
-        orders = snapshot.docs.filter(docSnap => docSnap.data().paid === true).map(docSnap => {
+        orders = snapshot.docs.filter(docSnap => (docSnap.data().status==='paid' && docSnap.data().paid===true)||(docSnap.data().status==='voided' && docSnap.data().paid===false)).map(docSnap => {
           const data = docSnap.data();
           const amount = Number(data.total);
           const paidDate = data.paidAt && typeof data.paidAt.toDate === 'function'
@@ -1895,8 +1728,10 @@
             email: String(data.email || ''),
             notiz: String(data.notiz || ''),
             selections: data.selections || {},
-            paid: true,
-            paymentMethod: 'PayPal (serverseitig bestätigt)',
+            paid: data.paid === true,
+            status: data.status,
+            correctionId: String(data.correctionId || ''),
+            paymentMethod: ({paypal:'PayPal direkt',wallet:'Elternguthaben',but:'Kostenübernahme',mixed_wallet_but:'Guthaben + Kostenübernahme'})[data.paymentMethod] || (data.childId ? 'Finanzierung prüfen' : 'Altbestand – Beleg prüfen'),
             transactionId: String(data.captureId || ''),
             served: data.served || {},
             total: Number.isFinite(amount) ? amount : 0
@@ -1934,6 +1769,7 @@
     function navigate(view) {
       if (view === 'eltern') {
         clearAdminOrderView();
+        window.mensaUi?.clearFinance();
         const fb = window.mensaFirebase;
         if (fb && fb.auth && fb.auth.currentUser) {
           fb.signOut(fb.auth).catch(error => {
@@ -1950,11 +1786,12 @@
         document.getElementById('nav-btn-admin').className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer";
         document.getElementById('nav-btn-eltern').className = "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
         renderKasse();
+        window.mensaUi?.showFinance();
       }
     }
 
     function switchAdminTab(tab) {
-      ['kasse', 'caterer', 'ausgabe', 'pdfimport', 'settings'].forEach(t => {
+      ['kasse', 'caterer', 'ausgabe', 'pdfimport', 'settings', 'kinder'].forEach(t => {
         const sub = document.getElementById(`sub-${t}`);
         const btn = document.getElementById(`tab-btn-${t}`);
         if (sub) sub.classList.add('hidden');
@@ -1966,14 +1803,15 @@
       if (activeSub) activeSub.classList.remove('hidden');
       if (activeBtn) activeBtn.className = "px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs flex items-center gap-1.5 transition cursor-pointer";
 
-      if (tab === 'kasse') renderKasse();
+      if (tab === 'kasse') { renderKasse(); window.mensaUi?.showFinance(); }
       if (tab === 'caterer') renderCaterer();
       if (tab === 'ausgabe') renderAusgabeList();
       if (tab === 'pdfimport') renderAdminEditCards();
+      if (tab === 'kinder') window.mensaUi?.showAdmin();
     }
 
     function updateBadge() {
-      document.getElementById('badge-orders').innerText = orders.length;
+      document.getElementById('badge-orders').innerText = orders.filter(o=>o.paid).length;
     }
 
     function renderKasse() {
@@ -1999,7 +1837,6 @@
           <td class="py-3 px-3">
             <div class="font-mono font-bold text-slate-800 text-xs">${escapeHtml(o.id)}</div>
             <div class="text-[10px] text-blue-700 font-mono flex items-center gap-1" title="PayPal Transaktions-ID">
-              <i class="ph-bold ph-paypal-logo"></i>
               <span>${escapeHtml(o.transactionId || '–')}</span>
             </div>
             <div class="text-[10px] text-slate-400">${escapeHtml(o.date)}</div>
@@ -2019,7 +1856,7 @@
           <td class="py-3 px-3">
             <span type="button" class="px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1 cursor-default transition ${o.paid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
               <i class="ph-bold ${o.paid ? 'ph-check-circle' : 'ph-clock'}"></i>
-              <span>${o.paid ? 'Bezahlt' : 'Offen'}</span>
+              <span>${o.paid ? 'Bezahlt' : o.status==='voided'?'Storniert':'Offen'}</span>
             </span>
           </td>
           <td class="py-3 px-3 text-right">
@@ -2069,24 +1906,17 @@
     }
 
     function exportOrdersToCSV() {
-      if (orders.length === 0) {
-        showToast("Keine Buchungen vorhanden.", false);
-        return;
-      }
-
-      let csv = 'Bestell-ID;PayPal-Transaktion;Zahler;Datum;Nachname;Vorname;Klasse;Email;Notiz;Montag;Dienstag;Mittwoch;Donnerstag;Freitag;Betrag;Zahlungsmethode;Bezahlt\n';
-      orders.forEach(o => {
-        csv += `"${o.id}";"${o.transactionId || ''}";"${o.payerName || ''}";"${o.date}";"${o.nachname}";"${o.vorname}";"${o.klasse}";"${o.email}";"${o.notiz || ''}";"${o.selections.mo}";"${o.selections.di}";"${o.selections.mi}";"${o.selections.do}";"${o.selections.fr}";"${o.total.toFixed(2).replace('.', ',')}";"${o.paymentMethod || 'PayPal'}";"${o.paid ? 'JA' : 'NEIN'}"\n`;
-      });
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Mensa_Zahlungen_Mittelbergschule.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      if (!orders.length) { showToast("Keine Buchungen vorhanden.", false); return; }
+      // Bestellhistorie, nicht Geldbewegungen. Keine E-Mail, Gesundheitsnotizen oder Namen im Kassenexport.
+      const csvCell = value => {
+        let t=String(value ?? '');
+        if (/^[\s]*[=+@-]|^[\t\r\n]/.test(t)) t="'"+t;
+        return '"'+t.replace(/"/g,'""')+'"';
+      };
+      const header=['Bestell-ID','Lieferwoche','Bestellbuchungsdatum','Tage','Bestellwert EUR','Finanzierungsart','Capture-Referenz','Status','Korrekturreferenz'];
+      const rows=orders.map(o=>[o.id,o.kw,o.date,DAY_KEYS.filter(d=>['hg1','hg2'].includes(o.selections?.[d])).length,Number(o.total).toFixed(2).replace('.',','),o.paymentMethod,o.transactionId,o.status,o.correctionId]);
+      const blob=new Blob(['\uFEFF'+[header,...rows].map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Mensa_Bestellhistorie.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     }
 
     function renderCaterer() {
@@ -2586,9 +2416,8 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
       updateSummary();
 
-      loadPayPalSdk(() => {
-        showToast("Einstellungen gespeichert & PayPal SDK aktualisiert!");
-      });
+      updateSdkStatusPill();
+      showToast("Einstellungen gespeichert!");
     }
 
     // Erzeugt eine neue, komplette HTML-Datei, in der alle aktuellen Einstellungen (PayPal-ID, Preis, Speiseplan) fest im Quellcode verankert sind
@@ -2653,7 +2482,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
           syncPrerenderedCardsWithMenu();
           renderAdminEditCards();
           updateSummary();
-          loadPayPalSdk();
+          updateSdkStatusPill();
           showToast("Einstellungen erfolgreich importiert!");
         } catch (err) {
           showToast("Ungültige JSON-Datei.", false);
@@ -2676,6 +2505,26 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
         .replace(/'/g, '&#039;');
     }
 
+    window.mensaPageContext = Object.freeze({
+      async readOrder() {
+        const kw=currentMenu.kw, selections={...selectedMeals};
+        if (!DAY_KEYS.some(d=>selections[d]!=='none')) throw new Error('Bitte mindestens ein Essen wählen.');
+        if (sessionStorage.getItem(mensaPendingKey)) throw new Error('Ungeklärte frühere Zahlung. Bitte Schule kontaktieren.');
+        const release=await mensaReadOpen(kw);
+        if (!release || kw!==currentMenu.kw || settings.paypalMode!=='live' || DAY_KEYS.some(d=>selections[d]!==selectedMeals[d])) throw new Error('Bestellfreigabe oder Auswahl geändert.');
+        return {kw,selections,revision:release.revision,priceCents:release.priceCents,menuFingerprint:release.menuFingerprint};
+      },
+      async paymentOpen(){return window.mensaFrontend?.orderEnabled===true && settings.paypalMode==='live' && !!await mensaReadOpen(currentMenu.kw);},
+      async paypal(){
+        if(window.mensaFrontend?.orderEnabled!==true || settings.paypalMode!=='live') throw new Error('Zahlungen nicht freigegeben.');
+        if(!paypalSdkLoaded || !window.paypal || document.getElementById('paypal-sdk-script')?.dataset.clientId!==settings.paypalClientId.trim()) await new Promise(resolve=>loadPayPalSdk(resolve));
+        if(!paypalSdkLoaded || typeof window.paypal?.Buttons!=='function') throw new Error('PayPal nicht verfügbar.');
+        return window.paypal;
+      },
+      refresh:()=>mensaRefreshParentStatus(),
+      resetSelection:()=>DAY_KEYS.forEach(day=>chooseMeal(day,'none'))
+    });
+
     // Initiale Vorbereitung
     window.onload = function() {
       mensaPaintParentStatus(false);
@@ -2684,7 +2533,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       updateBadge();
       updateSummary();
       renderAdminEditCards();
-      loadPayPalSdk();
+      updateSdkStatusPill();
 
       document.getElementById('cfg-paypal-client-id').value = settings.paypalClientId || '';
       document.getElementById('cfg-paypal-mode').value = settings.paypalMode || 'live';
@@ -2694,5 +2543,7 @@ Mensa-Team / Nachmittagsbetreuung Mittelbergschule Spiesen`;
       document.getElementById('cat-email-addr-label').innerText = settings.catererMail;
     };
   </script>
+  <script type="module" src="./mensa-ui.mjs"></script>
+  <footer class="no-print text-center text-xs text-slate-600 py-5 px-4">JBF Bildungscenter · <a class="underline" href="impressum.html">Impressum</a> · <a class="underline" href="datenschutz.html">Datenschutz</a> · <a class="underline" href="mailto:info@jbf.de">Kontakt</a></footer>
 </body>
 </html>
