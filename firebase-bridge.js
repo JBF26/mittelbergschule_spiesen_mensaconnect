@@ -22,7 +22,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 // Separate release gates: legacy infrastructure and new parent/finance UI.
 export const BASE_FIREBASE_ENABLED = true;
 // Separate lokale Freigabestufen. Serverautorisierung bleibt massgeblich.
-export const ADMIN_FRONTEND_ENABLED = false;
+export const ADMIN_FRONTEND_ENABLED = true;
 export const PARENT_FRONTEND_ENABLED = false;
 export const ORDER_FRONTEND_ENABLED = false;
 window.mensaFrontend = Object.freeze({enabled: false});
@@ -88,7 +88,7 @@ async function parentIdentity() {
   return {uid:u.uid,email:u.email};
 }
 const parentNames=new Set(['mensaGetPaymentResolution','mensaGetChildWallet','mensaQuoteWalletOrder','mensaConfirmWalletOrder','createPayPalOrder','capturePayPalOrder','mensaCreatePayPalTopup','mensaCapturePayPalTopup','mensaCancelPayPalPayment']);
-const adminNames=new Set(['mensaPreviewReconciliationAdmin','mensaArchiveReconciliationAdmin','mensaReadReconciliationAdmin','mensaVerifyPayPalRefundAdmin','mensaVerifyPayPalDisputeAdmin','mensaInspectRefundCasesAdmin','mensaApplyTopupRefundAdmin','mensaApplyMealRefundAdmin','mensaReleaseReturnAdmin','mensaCloseChildAdmin','mensaListOpenFinanceCasesAdmin','mensaVoidWalletOrderAdmin','mensaReserveReturnAdmin','mensaRecordReturnAdmin','mensaOpenProviderReviewAdmin','mensaGetChildFinanceAdmin','mensaMonthlyReportAdmin','mensaCreateChild','mensaListChildrenAdmin','mensaGetChildAdmin','mensaUpdateChildAdmin','mensaIssueParentInvite','mensaRevokeParentInvite','mensaListChildParentsAdmin','mensaRevokeParentAccessAdmin','mensaBookBankCredit','mensaSetButApproval','mensaBookButCredit','mensaRecoverPayPalPayment','mensaRecoverPayPalCreate','mensaCancelPayPalPayment']);
+const adminNames=new Set(["mensaCreateChild", "mensaBookBankCredit", "mensaGetChildFinanceAdmin", "mensaMonthlyReportAdmin", "mensaListChildrenAdmin", "mensaGetChildAdmin", "mensaUpdateChildAdmin"]);
 async function parentCall(name,data,expectedUid) {
   if(!PARENT_FRONTEND_ENABLED) throw new Error('Elternzugänge noch gesperrt.');
   if(!parentNames.has(name)) throw new Error('Unbekannte Elternfunktion.');
@@ -108,7 +108,7 @@ async function adminCall(name,data,expectedUid) {
   if(auth.currentUser!==u) throw new Error('Verwaltungssitzung geändert.');
   return result.data;
 }
-window.mensaFrontend=Object.freeze({enabled:true,adminEnabled:ADMIN_FRONTEND_ENABLED,parentEnabled:PARENT_FRONTEND_ENABLED,orderEnabled:PARENT_FRONTEND_ENABLED&&ORDER_FRONTEND_ENABLED,getParentClient,parentIdentity,parentCall,adminCall,adminUid:()=>ADMIN_FRONTEND_ENABLED?(auth.currentUser?.uid??null):null,
+window.mensaFrontend=Object.freeze({enabled:true,adminEnabled:ADMIN_FRONTEND_ENABLED,parentEnabled:PARENT_FRONTEND_ENABLED,orderEnabled:PARENT_FRONTEND_ENABLED&&ORDER_FRONTEND_ENABLED,getParentClient,parentIdentity,parentCall,adminCall,adminUid:()=>ADMIN_FRONTEND_ENABLED&&auth.currentUser?.uid==="x4qt2PN1hJOEH8KrMPxwsh0uWbD3"?auth.currentUser.uid:null,
   async watchParent(fn){const c=await getMensaCheckout();return onAuthStateChanged(c.auth,u=>fn(u&&!u.isAnonymous?{uid:u.uid,emailVerified:u.emailVerified}:null));},
   watchAdmin:fn=>{if(!ADMIN_FRONTEND_ENABLED)throw new Error("Neue Verwaltung noch gesperrt.");return onAuthStateChanged(auth,u=>fn(u?.uid??null));}});
 } // end of new frontend gate
