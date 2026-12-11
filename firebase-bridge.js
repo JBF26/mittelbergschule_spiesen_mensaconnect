@@ -89,7 +89,7 @@ async function parentIdentity() {
 }
 // Elternstufe: Zugriff ausschließlich über den verifizierten Elternclient.
 const parentNames=new Set([]);
-const adminNames=new Set(["mensaCreateChild", "mensaBookBankCredit", "mensaGetChildFinanceAdmin", "mensaMonthlyReportAdmin", "mensaListChildrenAdmin", "mensaGetChildAdmin", "mensaUpdateChildAdmin", "mensaIssueParentInvite", "mensaRevokeParentInvite", "mensaListChildParentsAdmin", "mensaRevokeParentAccessAdmin"]);
+const adminNames=new Set(["mensaCreateChild", "mensaBookBankCredit", "mensaGetChildFinanceAdmin", "mensaMonthlyReportAdmin", "mensaListChildrenAdmin", "mensaGetChildAdmin", "mensaUpdateChildAdmin", "mensaIssueParentInvite", "mensaRevokeParentInvite", "mensaListChildParentsAdmin", "mensaRevokeParentAccessAdmin", "mensaSetButApproval", "mensaBookButCredit"]);
 async function parentCall(name,data,expectedUid) {
   if(!PARENT_FRONTEND_ENABLED) throw new Error('Elternzugänge noch gesperrt.');
   if(!parentNames.has(name)) throw new Error('Unbekannte Elternfunktion.');
