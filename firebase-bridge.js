@@ -23,7 +23,7 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 export const BASE_FIREBASE_ENABLED = true;
 // Separate lokale Freigabestufen. Serverautorisierung bleibt massgeblich.
 export const ADMIN_FRONTEND_ENABLED = true;
-export const PARENT_FRONTEND_ENABLED = false;
+export const PARENT_FRONTEND_ENABLED = true;
 export const ORDER_FRONTEND_ENABLED = false;
 window.mensaFrontend = Object.freeze({enabled: false});
 if (BASE_FIREBASE_ENABLED) {
@@ -87,8 +87,9 @@ async function parentIdentity() {
   if(c.auth.currentUser!==u) throw new Error('Anmeldesitzung geändert.');
   return {uid:u.uid,email:u.email};
 }
-const parentNames=new Set(['mensaGetPaymentResolution','mensaGetChildWallet','mensaQuoteWalletOrder','mensaConfirmWalletOrder','createPayPalOrder','capturePayPalOrder','mensaCreatePayPalTopup','mensaCapturePayPalTopup','mensaCancelPayPalPayment']);
-const adminNames=new Set(["mensaCreateChild", "mensaBookBankCredit", "mensaGetChildFinanceAdmin", "mensaMonthlyReportAdmin", "mensaListChildrenAdmin", "mensaGetChildAdmin", "mensaUpdateChildAdmin"]);
+// Elternstufe: Zugriff ausschließlich über den verifizierten Elternclient.
+const parentNames=new Set([]);
+const adminNames=new Set(["mensaCreateChild", "mensaBookBankCredit", "mensaGetChildFinanceAdmin", "mensaMonthlyReportAdmin", "mensaListChildrenAdmin", "mensaGetChildAdmin", "mensaUpdateChildAdmin", "mensaIssueParentInvite", "mensaRevokeParentInvite", "mensaListChildParentsAdmin", "mensaRevokeParentAccessAdmin"]);
 async function parentCall(name,data,expectedUid) {
   if(!PARENT_FRONTEND_ENABLED) throw new Error('Elternzugänge noch gesperrt.');
   if(!parentNames.has(name)) throw new Error('Unbekannte Elternfunktion.');
